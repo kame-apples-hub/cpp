@@ -161,7 +161,7 @@ struct RangeBIT {
     bit2.add(l,x);
     bit2.add(r,-x);
   }
-  //[0,x)の和]
+  //[0,x)の和
   ll sum(int x) {
     return bit2.sum(x)*x - bit1.sum(x);
   }
