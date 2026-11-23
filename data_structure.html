@@ -131,23 +131,45 @@ struct Lazy_SegTree {
     <pre><code class="language-cpp">
 struct BIT {
   int n;
-  vi bit;
+  vl bit;
   BIT(int sz) : n(sz), bit(sz+1,0) {}
-  void add(int x, int y) {
+  void add(int x, ll y) {
     x++;
     for (int i = x; i &lt;= n; i += i&-i) bit[i] += y;
   }
   //[0,x)の和
-  int sum(int x) {
-    int res = 0;
+  ll sum(int x) {
+    ll res = 0;
     for (int i = x; i &gt; 0; i -= i&-i) res += bit[i];
     return res;
   }
   //[l,r)の和
-  int prod(int l, int r) {
+  ll prod(int l, int r) {
     return sum(r) - sum(l);
   }
 }; 
+      </code></pre>
+      <p>・区間加算BIT <span class = "yakumo">//O(logN)</span></p>
+      <pre><code class="language-cpp">
+struct RangeBIT {
+  int n;
+  BIT bit1,bit2;
+  RangeBIT(int sz) : n(sz), bit1(sz), bit2(sz) {}
+  void add(int l, int r, ll x) {
+    bit1.add(l,l*x);
+    bit1.add(r,-r*x);
+    bit2.add(l,x);
+    bit2.add(r,-x);
+  }
+  //[0,x)の和]
+  ll sum(int x) {
+    return bit2.sum(x)*x - bit1.sum(x);
+  }
+  //[l,r)の和
+  ll prod(int l, int r) {
+    return sum(r) - sum(l);
+  }
+};
       </code></pre>
       <p>・SparseTable <span class = "yakumo">//事前処理O(NlogN), クエリO(1)</span></p>
       <pre><code class="language-cpp">
