@@ -94,6 +94,52 @@ struct WUnionFind {
   }
 };
       </code></pre>
+      <p>・undo可能Union-Find <span class = "yakumo">//O(logN)<br />経路圧縮をしないため少し遅いがオフライン処理に便利</span></p>
+      <pre><code class="language-cpp">
+struct Undo_UnionFind {
+  vi par,sz;
+  vpi hist;
+  Undo_UnionFind(int n) : par(n), sz(n,1) {
+    rep(i,n) par[i] = i;
+  }
+  int root(int x) {
+    return par[x] == x ? x : root(par[x]);
+  }
+  bool same(int a, int b) {
+    return root(a) == root(b);
+  }
+  bool unite(int a, int b) {
+    a = root(a); b = root(b);
+    if (a == b) return false;
+    if (sz[a] &lt; sz[b]) swap(a,b);
+    hist.push_back({a,sz[a]});
+    hist.push_back({b,sz[b]});
+    par[b] = a;
+    sz[a] += sz[b];
+    return true;
+  }
+  int size(int x) {
+    return sz[root(x)];
+  }
+  void undo() {
+    auto [b,sb] = hist.back();
+    hist.pop_back();
+    auto [a,sa] = hist.back();
+    hist.pop_back();
+    par[b] = b;
+    sz[b] = sb;
+    sz[a] = sa;
+  }
+  int snapshot() {
+    return hist.size();
+  }
+  void rollback(int state) {
+    while ((int)hist.size() &gt; state) {
+      undo();
+    }
+  }
+};
+      </code></pre>
       <p>
         ・kruskal(最小全域木を求める) <span class = "yakumo">//O(MlogM) ≒ O(MlogN)<br />*UnionFind前提*</span><br />
         問題文で連結が保証されている場合も多い
