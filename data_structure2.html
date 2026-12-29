@@ -1,0 +1,23 @@
+<p>・SparseTable <span class = "yakumo">//事前処理O(NlogN), クエリO(1)</span></p>
+      <pre><code class="language-cpp">
+struct Sparse_Table {
+  int N,K;
+  vvl table;
+  Sparse_Table(const vl &A) {
+    N = A.size();
+    K = 0;
+    while (1&lt;&lt;(K+1) &lt;= N) K++;
+    table.resize(K+1);
+    table[0] = A;
+    rep(i,K) {
+      int len = N-(1&lt;&lt;(i+1))+1;
+      table[i+1].resize(len);
+      rep(j,len) table[i+1][j] = min(table[i][j],table[i][j+(1&lt;&lt;i)]);
+    }
+  }
+  ll get(int l, int r) { //[l,r)
+    int k = 31-__builtin_clz(r-l);
+    return min(table[k][l],table[k][r-(1&lt;&lt;k)]);
+  }
+};
+      </code></pre>
