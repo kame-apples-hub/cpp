@@ -1,4 +1,36 @@
-<p>・SparseTable <span class = "yakumo">//事前処理O(NlogN), クエリO(1)</span></p>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>データ構造(not ACL)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div>
+    <h2 class = "scarlet">ACL以前のデータ構造ライブラリ(基本的には使わない)</h2>
+    <p class = "yakumo">ホームのやつを最初に置いていること前提です</p>
+  </div>
+  <div class = "library">
+    <div>
+          <p>・セグ木(ACL) <span class = "yakumo">//O(logN)</span></p>
+      <pre><code class="language-cpp">
+//RMQ,区間加算
+using S = ll;
+S op(S a, S b) {return min(a,b);}
+S e() {return INF;}
+//segtree<S,op,e> seg(vec);
+using F = ll;
+S mapping(F f, S x) {return (x == INF ? INF : x+f);}
+F composition(F f, F g) {return f+g;}
+F id() {return 0;}
+//lazy_segtree<S,op,e,F,mapping,composition,id> lazy_seg(vec);
+      </code></pre>
+    </div>
+    <div>
+      <p>・SparseTable <span class = "yakumo">//事前処理O(NlogN), クエリO(1)</span></p>
       <pre><code class="language-cpp">
 struct Sparse_Table {
   int N,K;
@@ -21,3 +53,11 @@ struct Sparse_Table {
   }
 };
       </code></pre>
+    </div>
+  </div>
+  <div id="footer"></div>
+  <script src="script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>
