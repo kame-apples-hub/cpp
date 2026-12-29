@@ -63,13 +63,8 @@ template&lt;class T> inline bool chmax(T& a, T b) { if (a &lt; b) { a = b; retur
 template&lt;class T> inline bool chmin(T& a, T b) { if (a > b) { a = b; return 1; } return 0; }
 template&lt;class T> void printv(const vector&lt;T>& v) {rep(i,v.size()) cout <&lt; v[i] <&lt; (i+1 == v.size() ? endl : ' ');}
 
-ll mymod(ll x, ll mod) {return (x%mod+mod)%mod;}
-ll modpow(ll x, ll n, ll mod) {
-  ll res = 1;
-  while (n) { if (n & 1) res = mymod(res*x,mod); x = mymod(x*x,mod); n >>= 1; }
-  return res;
-}
-
+using mint = modint998244353;
+using mint1e9 = modint1000000007;
 
 int main() {
   ios::sync_with_stdio(false);
