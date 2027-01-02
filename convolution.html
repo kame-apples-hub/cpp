@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>畳み込みなど</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+  <div id="header"></div>
+  <div>
+    <h2 class = "scarlet">畳み込みなど(あんま使わないかも)</h2>
+    <p class = "yakumo">ホームのやつを最初に置いていること前提です</p>
+  </div>
+  <div class = "library">
+    <div>
+      <p>・ゼータ変換、メビウス変換 <span class = "yakumo">//O(N*2^N)</span></p>
+      <pre><code class="language-cpp">
+vl subset_zeta(int n, vl A) {
+  rep(i,n) {
+    rep(bit,1&lt;&lt;n) {
+      if (bit & (1&lt;&lt;i)) A[bit] += A[bit ^ (1&lt;&lt;i)];
+    }
+  }
+  return A;
+}
+
+vl subset_mobius(int n, vl A) {
+  rep(i,n) {
+    rep(bit,1&lt;&lt;n) {
+      if (bit & (1&lt;&lt;i)) A[bit] -= A[bit ^ (1&lt;&lt;i)];
+    }
+  }
+  return A;
+}
+
+vl superset_zeta(int n, vl A) {
+  rep(i,n) {
+    rep(bit,1&lt;&lt;n) {
+      if (!(bit & (1&lt;&lt;i))) A[bit] += A[bit | (1&lt;&lt;i)];
+    }
+  }
+  return A;
+}
+
+vl superset_mobius(int n, vl A) {
+  rep(i,n) {
+    rep(bit,1&lt;&lt;n) {
+      if (!(bit & (1&lt;&lt;i))) A[bit] -= A[bit | (1&lt;&lt;i)];
+    }
+  }
+  return A;
+}
+      </code></pre>
+    </div>
+    <div>
+      <p>・and,or畳み込み <span class = "yakumo">//O(N*2^N)</span></p>
+      <pre><code class="language-cpp">
+vl or_convolution(int n, vl A, vl B) {
+  vl ZA = subset_zeta(n,A);
+  vl ZB = subset_zeta(n,B);
+  vl D(1&lt;&lt;n);
+  rep(i,1&lt;&lt;n) D[i] = ZA[i]*ZB[i];
+  vl C = subset_mobius(n,D);
+  return C;
+}
+
+vl and_convolution(int n, vl A, vl B) {
+  vl ZA = superset_zeta(n,A);
+  vl ZB = superset_zeta(n,B);
+  vl D(1&lt;&lt;n);
+  rep(i,1&lt;&lt;n) D[i] = ZA[i]*ZB[i];
+  vl C = superset_mobius(n,D);
+  return C; 
+}
+      </code></pre>
+    </div>
+  </div>
+  <div id="footer"></div>
+  <script src="script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>
